@@ -1,0 +1,65 @@
+===============================================================
+    DEEPFAKE IMAGE DETECTION CNN MODEL - PERFORMANCE REPORT    
+===============================================================
+
+1. SYSTEM SPECIFICATIONS & HARDWARE ENVIRONMENT
+---------------------------------------------------------------
+OS Platform          : NT (Windows)
+Compute Device       : CUDA
+GPU Hardware         : NVIDIA GeForce RTX 3050 Laptop GPU
+GPU Memory (VRAM)    : 4.00 GB
+CPU Cores Available  : 12
+PyTorch Version      : 2.6.0+cu124
+
+2. DATASET & PREPROCESSING SUMMARY
+---------------------------------------------------------------
+Dataset Sources      : raw_data/dataset-1, raw_data/dataset-2
+Preprocessed Path    : processed_data/images/
+Input Image Size     : (224, 224) RGB
+Train Set Size       : 20228 images
+Validation Set Size  : 2906 images
+Test Set Size        : 2907 images
+Classes & Mapping    : {'fake': 0, 'real': 1}
+
+3. MODEL ARCHITECTURE & TRAINING APPROACH
+---------------------------------------------------------------
+Model Backbone       : EfficientNet-B0 (Transfer Learning)
+Optimization Strategy: AdamW Optimizer (lr=1e-3, weight_decay=1e-4)
+Learning Scheduler   : Cosine Annealing LR
+Loss Function        : Binary Cross-Entropy with Logits (BCEWithLogitsLoss)
+Precision Mode       : Automatic Mixed Precision (FP16 AMP)
+Batch Size           : 64
+Total Epochs         : 5
+Total Training Time  : 9.67 minutes
+
+4. EPOCH-BY-EPOCH TRAINING PROGRESS
+---------------------------------------------------------------
+Epoch  | Train Loss | Train Acc  | Val Loss   | Val Acc    | Val F1     | Time (s)
+---------------------------------------------------------------------------
+1      | 0.4139     | 80.61    % | 0.3203     | 85.31    % | 83.77    % | 116.4   
+2      | 0.2565     | 88.95    % | 0.2143     | 90.23    % | 87.68    % | 113.3   
+3      | 0.1786     | 92.27    % | 0.1853     | 92.26    % | 90.38    % | 117.9   
+4      | 0.1271     | 94.72    % | 0.1489     | 93.74    % | 92.37    % | 117.6   
+5      | 0.0806     | 96.78    % | 0.1428     | 94.12    % | 92.73    % | 114.8   
+
+5. FINAL TEST SET EVALUATION METRICS
+---------------------------------------------------------------
+Test Accuracy        : 94.50%
+Test Precision       : 93.50%
+Test Recall          : 92.69%
+Test F1-Score        : 93.09%
+Test ROC-AUC Score   : 98.91%
+
+Confusion Matrix:
+  True Negatives  (Real correctly identified) : 1669
+  False Positives (Real misclassified as Fake): 75
+  False Negatives (Fake misclassified as Real): 85
+  True Positives  (Fake correctly identified) : 1078
+
+6. MODEL REUSABILITY & ARTIFACT LOCATION
+---------------------------------------------------------------
+Model Checkpoint Path: D:\college related\SEM5\Laboratory courses\ML lab\package\out\deepfake_image_detector.pth
+Inference Script     : out/predict.py
+Usage Example:
+   python out/predict.py --image_path path/to/test_image.jpg
+===============================================================

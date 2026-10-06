@@ -1,0 +1,17 @@
+===============================================================
+    DEEPFAKE VIDEO DETECTION CNN MODEL - PERFORMANCE REPORT    
+===============================================================
+
+Compute Device       : CUDA
+GPU Hardware         : NVIDIA GeForce RTX 3050 Laptop GPU
+Train Video Count    : 5222
+Val Video Count      : 651
+Test Video Count     : 655
+Total Keyframes      : 39168
+
+FINAL METRICS:
+Test Accuracy        : 98.75%
+Test Precision       : 99.44%
+Test Recall          : 99.12%
+Test F1-Score        : 99.28%
+Test ROC-AUC Score   : 99.64%
