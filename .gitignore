@@ -1,26 +1,41 @@
-# Virtual Environment
+# ===================================================================
+# THADAM - Explainable Deepfake Detection Platform Git Ignore
+# ===================================================================
+
+# Node.js & Web Application Dependencies
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment Secrets & Configs
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+
+# Python Virtual Environments
 venv/
 env/
 ENV/
 .venv/
 
-# Ignore Datasets (both raw_data and processed_data)
-raw_data/
-processed_data/
-
-# Temporary Processing Directories
-temp/
-scratch/
-
-# Python Cache & Artifacts
+# Python Cache & Bytecode
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-build/
 develop-eggs/
-dist/
 downloads/
 eggs/
 .eggs/
@@ -33,18 +48,31 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-
-# PyTorch / Cache Directories
-.cache/
 .pytest_cache/
+.cache/
+venv/cache/
 
-# IDE & OS Artifacts
-.vscode/
-.idea/
+# Large Datasets & Media
+raw_data/
+processed_data/
+temp/
+scratch/
+*.zip
+*.tar.gz
+*.7z
+
+# Ephemeral Media & Generated Model Explanations (DB-Only Storage Standard)
+uploads/
+**/uploads/
+out/explanation*.jpg
+out/explanation*.png
+out/video_explanations/
+*.tmp
+
+# Operating System & IDE Configs
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
 *.log
-
-# Ignore Generated Prediction Explanation Outputs
-out/explanation.jpg
-out/video_explanations/
+.system_generated/

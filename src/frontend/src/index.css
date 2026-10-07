@@ -1,0 +1,348 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Space Grotesk', -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Luminous Liquid Glass Palette */
+  --bg-canvas: #f8fafc;
+  --liquid-glass-bg: rgba(255, 255, 255, 0.72);
+  --liquid-glass-hover: rgba(255, 255, 255, 0.88);
+  --liquid-border: rgba(255, 255, 255, 0.85);
+  --liquid-border-subtle: rgba(226, 232, 240, 0.7);
+
+  /* Primary Brand - Thadam Deep Indigo & Azure */
+  --brand-primary: #4338ca;
+  --brand-primary-hover: #3730a3;
+  --brand-accent: #6366f1;
+  --brand-cyan: #0891b2;
+  --brand-gradient: linear-gradient(135deg, #312e81 0%, #4f46e5 50%, #0284c7 100%);
+
+  /* Forensic Status Colors */
+  --status-real-text: #047857;
+  --status-real-bg: rgba(236, 253, 245, 0.85);
+  --status-real-border: #a7f3d0;
+
+  --status-fake-text: #be123c;
+  --status-fake-bg: rgba(255, 241, 242, 0.85);
+  --status-fake-border: #fecdd3;
+
+  /* Neutrals */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #94a3b8;
+  --border-light: #e2e8f0;
+
+  /* Easing curves */
+  --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image:
+    radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.09) 0px, transparent 45%),
+    radial-gradient(at 90% 15%, rgba(6, 182, 212, 0.08) 0px, transparent 45%),
+    radial-gradient(at 50% 85%, rgba(16, 185, 129, 0.06) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Page Transition Animation */
+.page-transition {
+  animation: pageFadeIn 0.35s var(--ease-liquid) forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes pageFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* High-Performance Liquid Glass Cards */
+.thadam-glass {
+  background: var(--liquid-glass-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--liquid-border);
+  border-radius: 22px;
+  box-shadow: 
+    0 1px 3px 0 rgba(0, 0, 0, 0.02),
+    0 10px 30px -5px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.3s var(--ease-liquid), box-shadow 0.3s var(--ease-liquid), border-color 0.3s var(--ease-liquid), background 0.3s var(--ease-liquid);
+  contain: paint layout;
+  transform: translateZ(0);
+}
+
+.thadam-glass:hover {
+  background: var(--liquid-glass-hover);
+  box-shadow: 
+    0 1px 3px 0 rgba(0, 0, 0, 0.02),
+    0 16px 40px -8px rgba(79, 70, 229, 0.09),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+  border-color: rgba(99, 102, 241, 0.35);
+  transform: translateY(-2px);
+}
+
+.thadam-nav-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.03);
+  transform: translateZ(0);
+}
+
+/* Typography Gradient */
+.thadam-title-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--font-display);
+}
+
+/* Liquid Primary Buttons */
+.btn-thadam-primary {
+  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1;
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px 0 rgba(67, 56, 202, 0.28);
+  transition: all 0.25s var(--ease-liquid);
+  white-space: nowrap;
+  vertical-align: middle;
+  transform: translateZ(0);
+}
+
+.btn-thadam-primary:hover {
+  background: linear-gradient(135deg, #3730a3 0%, #4338ca 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px 0 rgba(67, 56, 202, 0.38);
+}
+
+.btn-thadam-primary:active {
+  transform: translateY(0);
+}
+
+.btn-thadam-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Liquid Secondary Buttons */
+.btn-thadam-secondary {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1;
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+  transition: all 0.25s var(--ease-liquid);
+  white-space: nowrap;
+  vertical-align: middle;
+  transform: translateZ(0);
+}
+
+.btn-thadam-secondary:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: var(--brand-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px 0 rgba(15, 23, 42, 0.08);
+}
+
+/* Nav Link with Spring Easing */
+.thadam-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.2s var(--ease-liquid);
+  border: 1px solid transparent;
+  line-height: 1;
+}
+
+.thadam-nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(241, 245, 249, 0.8);
+}
+
+.thadam-nav-link.active {
+  color: var(--brand-primary);
+  background: #ffffff;
+  border-color: rgba(203, 213, 225, 0.6);
+  box-shadow: 0 2px 6px 0 rgba(15, 23, 42, 0.05);
+  font-weight: 600;
+}
+
+/* Form Inputs with Smooth Focus */
+.thadam-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #cbd5e1;
+  color: var(--text-primary);
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-family: var(--font-sans);
+  outline: none;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.thadam-input::placeholder {
+  color: #94a3b8;
+}
+
+.thadam-input-icon, .thadam-input.pl-10, .thadam-input.pl-11, .thadam-input.pl-12, .thadam-input.pl-9 {
+  padding-left: 2.85rem !important;
+}
+
+.thadam-input:focus {
+  background: #ffffff;
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+/* Status Badges */
+.badge-real {
+  background-color: var(--status-real-bg);
+  color: var(--status-real-text);
+  border: 1px solid var(--status-real-border);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1;
+}
+
+.badge-fake {
+  background-color: var(--status-fake-bg);
+  color: var(--status-fake-text);
+  border: 1px solid var(--status-fake-border);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1;
+}
+
+/* Dropzone with Smooth Refraction */
+.dropzone-container {
+  border: 2px dashed rgba(99, 102, 241, 0.35);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.04);
+  transition: all 0.3s var(--ease-liquid);
+  transform: translateZ(0);
+}
+
+.dropzone-container.active, .dropzone-container:hover {
+  border-color: var(--brand-primary);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 16px 36px rgba(67, 56, 202, 0.12);
+  transform: scale(1.01);
+}
+
+/* Scanner Animation (Optimized with Will-Change) */
+.thadam-scanner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--brand-primary), var(--brand-cyan), transparent);
+  box-shadow: 0 0 12px var(--brand-primary);
+  animation: scan-pulse 1.8s var(--ease-liquid) infinite alternate;
+  will-change: top, opacity;
+}
+
+@keyframes scan-pulse {
+  0% { top: 0%; opacity: 0.7; }
+  100% { top: 98%; opacity: 1; }
+}
+
+@keyframes scanSweep {
+  0% { top: 0%; }
+  100% { top: 98%; }
+}
+
+.animate-scan-sweep {
+  position: absolute;
+  animation: scanSweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+  will-change: top;
+}
+
+/* Custom Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.6);
+}
