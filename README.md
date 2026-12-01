@@ -1,17 +1,17 @@
-# Deepfake Image & Video Detection System 🔍🤖
+# Deepfake Image & Video Detection System
 
 A high-performance, Explainable AI (XAI) deep learning system designed to detect Deepfake Images and Deepfake Videos using **EfficientNet-B0 Convolutional Neural Networks (CNN)**, **Grad-CAM Heatmap Visualization**, and **Visual Artifact Bounding Box Marking**.
 
 ---
 
-## 📊 Performance Overview
+## Performance Overview
 
 - **Image Deepfake Detector**: **94.50% Test Accuracy** | **98.91% ROC-AUC** | **93.09% F1-Score**
 - **Video Deepfake Detector**: **98.75% Test Accuracy** | **99.64% ROC-AUC** | **99.28% F1-Score**
 
 ---
 
-## 🏗 Project Architecture
+## Project Architecture
 
 ```text
 package/
@@ -40,7 +40,7 @@ package/
 
 ---
 
-## 🚀 Step-by-Step Installation & Setup Guide
+## Step-by-Step Installation & Setup Guide
 
 Follow these step-by-step commands in your terminal (PowerShell for Windows):
 
@@ -69,7 +69,7 @@ py -3.13 -m venv venv
 
 ---
 
-## ⚙️ Step-by-Step Execution Workflow
+## Step-by-Step Execution Workflow
 
 ### Step 4: Preprocess Image & Video Datasets
 Validates, standardizes, resizes all raw images and video keyframes to `224x224 RGB`, and creates structured dataset splits:
@@ -100,7 +100,7 @@ Trains the EfficientNet-B0 CNN model on Video Keyframe Sequences (`video_dataset
 
 ---
 
-## 🔍 Inference & Explainable AI (Grad-CAM) Commands
+## Inference & Explainable AI (Grad-CAM) Commands
 
 ### Step 7: Test Image Deepfake Detection & Visual Marking
 Runs inference on any image file, computes Grad-CAM heatmaps, draws a **red bounding box around detected manipulation artifacts**, and displays probability breakdown:
@@ -129,7 +129,7 @@ Processes an input video file (`.mp4`, `.avi`, `.mov`), extracts keyframes into 
 
 ---
 
-## 📄 Git Configuration Summary (`.gitignore`)
+## Git Configuration Summary (`.gitignore`)
 
-- ✅ **Tracked in Git**: `raw_data/` (Original raw datasets).
-- ❌ **Ignored in Git**: `processed_data/` (Preprocessed data cache), `venv/` (Virtual environment), `temp/` (Runtime temp folder), Python cache files (`__pycache__`, `.pyc`).
+- **Tracked in Git**: `raw_data/` (Original raw datasets).
+- **Ignored in Git**: `processed_data/` (Preprocessed data cache), `venv/` (Virtual environment), `temp/` (Runtime temp folder), Python cache files (`__pycache__`, `.pyc`).
